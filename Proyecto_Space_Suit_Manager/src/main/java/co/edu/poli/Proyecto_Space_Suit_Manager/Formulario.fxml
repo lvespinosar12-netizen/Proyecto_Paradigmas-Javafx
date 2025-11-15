@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Space_Suit_Manager.Controller.TrajeController">
+
+    <!-- ========= PARTE SUPERIOR ========= -->
+    <top>
+        <Label text="Gestión de Trajes Espaciales"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 10;" />
+    </top>
+
+    <!-- ========= LADO IZQUIERDO (FORMULARIO) ========= -->
+    <left>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15" />
+            </padding>
+
+            <Label text="ID del Traje:" />
+            <TextField fx:id="txtId" />
+
+            <Label text="Talla:" />
+            <TextField fx:id="txtTalla" />
+
+            <Label text="Peso soportado:" />
+            <TextField fx:id="txtPeso" />
+
+            <Label text="Fecha de inspección:" />
+            <DatePicker fx:id="dateInspeccion" />
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Guardar" onAction="#guardarTraje" />
+                <Button text="Modificar" onAction="#modificarTraje" />
+                <Button text="Eliminar" onAction="#eliminarTraje" />
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Serializar" onAction="#serializarTrajes" />
+                <Button text="Deserializar" onAction="#deserializarTrajes" />
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ========= CENTRO: TABLA ========= -->
+    <center>
+        <TableView fx:id="tblTrajes" onMouseClicked="#mostrarSeleccion">
+
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="80" />
+                <TableColumn fx:id="colTalla" text="Talla" prefWidth="100" />
+                <TableColumn fx:id="colPeso" text="Peso" prefWidth="100" />
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120" />
+            </columns>
+
+        </TableView>
+    </center>
+
+</BorderPane>
